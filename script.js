@@ -79,7 +79,12 @@ function urlOpenWeather(endpoint, parametros) {
 
 async function obterJSON(url) {
   const resposta = await fetch(url);
-  const dados = await resposta.json();
+  let dados;
+  try {
+    dados = await resposta.json();
+  } catch {
+    throw new Error(`O serviço respondeu num formato inválido (${resposta.status}).`);
+  }
   if (!resposta.ok) {
     throw new Error(dados.message || `Erro de comunicação (${resposta.status}).`);
   }
@@ -182,7 +187,7 @@ async function buscarDadosCidade(cidade, coordenadas = null) {
     console.error("Erro ao carregar dados meteorológicos:", erro);
     const mensagem = erro.message.toLowerCase() === "city not found"
       ? "Não encontrámos essa cidade. Verifique o nome e tente novamente."
-      : "Não foi possível obter os dados meteorológicos. Verifique a ligação e tente novamente.";
+      : `Não foi possível obter os dados meteorológicos: ${erro.message}`;
     mostrarErro(mensagem);
     estadoMapa.textContent = "Não foi possível localizar esta cidade no mapa.";
     mostrarSemImagens("As fotografias da cidade ficam disponíveis depois de carregar o tempo.");
@@ -522,7 +527,7 @@ async function carregarPrevisao(coordenadas, pedido) {
     terminarPesquisa(pedido);
   } catch (erro) {
     if (pedido !== pedidoAtual) return;
-    estadoPrevisao.textContent = "Não foi possível carregar a previsão. Tente novamente mais tarde.";
+    estadoPrevisao.textContent = `Não foi possível carregar a previsão: ${erro.message}`;
     console.error("Erro ao carregar previsão:", erro);
     terminarPesquisa(pedido);
   }
