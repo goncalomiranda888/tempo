@@ -132,7 +132,27 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <!-- Leaflet para o mapa interativo -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="config.local.js"></script>
-  <script src="script.js"></script>
+  <script>
+    (function () {
+      function carregarAplicacao() {
+        var script = document.createElement("script");
+        script.src = "script.js";
+        document.body.appendChild(script);
+      }
+
+      if (window.location.protocol !== "file:") {
+        carregarAplicacao();
+        return;
+      }
+
+      var configuracaoLocal = document.createElement("script");
+      configuracaoLocal.src = "config.local.js";
+      configuracaoLocal.onload = carregarAplicacao;
+      configuracaoLocal.onerror = function () {
+        carregarAplicacao();
+      };
+      document.head.appendChild(configuracaoLocal);
+    }());
+  </script>
 </body>
 </html>

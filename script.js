@@ -63,13 +63,18 @@ function escaparHTML(valor) {
 }
 
 function urlOpenWeather(endpoint, parametros) {
-  const query = new URLSearchParams({
-    ...parametros,
-    units: "metric",
-    lang: "pt",
-    appid: OPENWEATHER_API_KEY
-  });
-  return `https://api.openweathermap.org/data/2.5/${endpoint}?${query}`;
+  if (window.location.protocol === "file:") {
+    const query = new URLSearchParams({
+      ...parametros,
+      units: "metric",
+      lang: "pt",
+      appid: OPENWEATHER_API_KEY
+    });
+    return `https://api.openweathermap.org/data/2.5/${endpoint}?${query}`;
+  }
+
+  const query = new URLSearchParams({ ...parametros, endpoint });
+  return `/.netlify/functions/openweather?${query}`;
 }
 
 async function obterJSON(url) {
@@ -546,11 +551,11 @@ function iniciarComLocalizacao() {
   );
 }
 
-if (OPENWEATHER_API_KEY) {
-  iniciarComLocalizacao();
-} else {
+if (window.location.protocol === "file:" && !OPENWEATHER_API_KEY) {
   btnPesquisar.disabled = true;
   mostrarErro("Configure a chave OpenWeather no ficheiro config.local.js para usar a aplicação.");
   estadoMapa.textContent = "O mapa requer uma chave OpenWeather configurada.";
   estadoPrevisao.textContent = "A previsão requer uma chave OpenWeather configurada.";
+} else {
+  iniciarComLocalizacao();
 }
