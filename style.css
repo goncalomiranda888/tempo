@@ -1,0 +1,437 @@
+:root {
+  color-scheme: dark;
+  --page-bg: #09111f;
+  --surface: rgba(17, 29, 49, 0.88);
+  --surface-raised: rgba(24, 39, 62, 0.84);
+  --border: rgba(180, 205, 235, 0.12);
+  --text-main: #f3f7ff;
+  --text-muted: #9aacc4;
+  --accent: #61d5e8;
+  --accent-strong: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(32, 113, 154, 0.2), transparent 34rem),
+    radial-gradient(ellipse at 5% 32%, rgba(46, 83, 148, 0.16), transparent 32rem),
+    var(--page-bg);
+}
+
+.nav-glass {
+  z-index: 20;
+  background: rgba(9, 17, 31, 0.82);
+  border-color: var(--border) !important;
+  backdrop-filter: blur(18px);
+}
+
+.nav-container,
+main.container,
+.app-footer {
+  max-width: 1120px;
+}
+
+.navbar-brand {
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+}
+
+.navbar-brand .bi {
+  color: var(--accent);
+}
+
+.navbar .nav-link {
+  color: var(--text-muted);
+  transition: color 160ms ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--text-main);
+}
+
+.navbar-toggler {
+  border-color: var(--border);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 0.18rem rgba(97, 213, 232, 0.2);
+}
+
+.input-pesquisa {
+  min-width: 210px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding-left: 1rem;
+}
+
+.input-pesquisa::placeholder {
+  color: #8294ac;
+}
+
+.input-pesquisa:focus {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(97, 213, 232, 0.65);
+  box-shadow: 0 0 0 0.2rem rgba(97, 213, 232, 0.12);
+}
+
+#btnPesquisar {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  color: #07131d;
+  background: var(--accent);
+  border: 0;
+  border-radius: 50%;
+}
+
+#btnPesquisar:hover {
+  background: #8be7f1;
+}
+
+.page-intro {
+  padding: clamp(1.25rem, 4vw, 2.5rem) 0 0.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+}
+
+.page-intro h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4.25rem);
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+
+.page-intro p,
+.section-subtitle {
+  color: var(--text-muted);
+}
+
+.page-intro p {
+  margin: 0.85rem 0 0;
+  font-size: clamp(0.98rem, 2vw, 1.1rem);
+}
+
+.card-premium {
+  overflow: hidden;
+  color: var(--text-main);
+  background: linear-gradient(145deg, rgba(20, 34, 55, 0.96), rgba(13, 24, 42, 0.94));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+#sec-temperatura {
+  position: relative;
+  isolation: isolate;
+  min-height: 255px;
+}
+
+#sec-temperatura::before {
+  position: absolute;
+  z-index: -1;
+  top: -150px;
+  right: -80px;
+  width: 390px;
+  height: 390px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.13), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.weather-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  min-height: 205px;
+}
+
+.weather-primary .badge {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.weather-reading {
+  margin-top: 0.15rem;
+}
+
+.icone-tempo {
+  width: clamp(92px, 15vw, 142px);
+  height: clamp(92px, 15vw, 142px);
+  filter: drop-shadow(0 10px 24px rgba(56, 189, 248, 0.16));
+}
+
+.temp-valor {
+  font-size: clamp(3.3rem, 7vw, 5.2rem);
+  font-weight: 730;
+  letter-spacing: -0.09em;
+  line-height: 0.98;
+}
+
+.weather-description {
+  margin-top: 0.6rem;
+  color: #b6c5d9;
+  font-size: 1.02rem;
+}
+
+.weather-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.stat-box {
+  height: 100%;
+  padding: 0.9rem 0.6rem;
+  background: rgba(4, 12, 24, 0.34);
+  border: 1px solid rgba(180, 205, 235, 0.09);
+  border-radius: 16px;
+}
+
+.stat-box .small {
+  color: var(--text-muted) !important;
+  font-size: 0.75rem;
+}
+
+.stat-box .fw-bold {
+  margin-top: 0.25rem;
+  font-size: 1.1rem !important;
+}
+
+.badge-soft {
+  max-width: 48%;
+  padding: 0.55rem 0.8rem;
+  overflow: hidden;
+  color: #a9eaf1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(97, 213, 232, 0.09);
+  border: 1px solid rgba(97, 213, 232, 0.18);
+  border-radius: 999px;
+}
+
+.section-subtitle {
+  font-size: 0.9rem;
+}
+
+.mapa-container {
+  position: relative;
+  min-height: 280px;
+  height: clamp(280px, 42vw, 430px);
+  overflow: hidden;
+  background: #101d2e;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+#mapaCidade {
+  width: 100%;
+  height: 100%;
+  background: #101d2e;
+}
+
+.mapa-status {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  padding: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  background: rgba(9, 17, 31, 0.92);
+  place-items: center;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  color: #172033;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.city-photo-card {
+  min-width: 0;
+  overflow: hidden;
+  background: rgba(4, 12, 24, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.city-photo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(97, 213, 232, 0.3);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+}
+
+.city-photo-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #121e30;
+}
+
+.city-photo-link::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(5, 12, 22, 0.28));
+  content: "";
+  pointer-events: none;
+}
+
+.city-photo-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.city-photo-card:hover .city-photo-link img {
+  transform: scale(1.045);
+}
+
+.photo-open {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  color: white;
+  background: rgba(7, 17, 31, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  place-items: center;
+}
+
+.photo-caption {
+  min-height: 78px;
+  padding: 0.85rem 0.9rem 0.9rem;
+}
+
+.photo-caption p {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #e7eef9;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.photo-caption > span {
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.grafico-wrapper {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  margin-top: 0.5rem;
+}
+
+#estadoPrevisao {
+  position: absolute;
+  inset: 40% 0 auto;
+  margin: 0;
+}
+
+.app-footer {
+  padding: 0.4rem 1rem 2rem;
+  color: #71839b;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 767.98px) {
+  #sec-temperatura {
+    min-height: 400px;
+  }
+
+  .weather-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .weather-stats {
+    width: 100%;
+  }
+
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #formPesquisa {
+    padding: 0.75rem 0 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .card-premium {
+    padding: 1.1rem !important;
+    border-radius: 19px;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .city-photo-link {
+    aspect-ratio: 16 / 10;
+  }
+
+  .grafico-wrapper {
+    height: 260px;
+  }
+
+  #sec-fotos .d-flex {
+    align-items: flex-start !important;
+    gap: 0.6rem;
+  }
+
+  #sec-fotos .badge-soft {
+    max-width: 43%;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
